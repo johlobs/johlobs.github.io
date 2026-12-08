@@ -1,0 +1,11 @@
+---
+title: "STA310 — Survival Analysis"
+description: "Theme pages from censoring and Kaplan–Meier to the Cox model and checking proportional hazards: real R output with the code that produced it, how-to-read tables, randomised drills, paper tasks with worked answers and exam-style questions. Reading guide to Collett and a campfire podcast."
+date: 2026-12-08
+image: ../images/sta310.png
+categories: [Survival Analysis, Kaplan–Meier, Cox Regression, Proportional Hazards, R]
+---
+
+*Inspired by the course Survival Analysis at Sahlgrenska Academy, Gothenburg University.*
+
+[Open tool](https://johlobs.github.io/STA310-Survival-Analysis/){.btn .btn-primary target="_blank"}
