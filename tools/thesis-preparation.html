@@ -2,25 +2,22 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.9.37">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-12-09">
 <meta name="description" content="A study page for a thesis homework set: power and sample size with the normal distribution, simulation of power, the risks of external controls, fairness for rare diseases, and Bayesian dynamic borrowing with a robust mixture prior (Best et al.&nbsp;2021, Burman et al.&nbsp;2024). Theory, hint ladders, check values, drills and paper tasks; no finished solutions.">
 
-<title>Borrowing control data: power, bias, fairness and Bayesian dynamic borrowing – Statistical Learning Tools</title>
+<title>Thesis preparation: power, external controls, fairness and Bayesian dynamic borrowing – Statistical Learning Tools</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -40,15 +37,14 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ea5cf2a5e90c3ae677599e21642e315d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6b423f165eeea3787de40cb4f8e821c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -78,7 +74,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -110,18 +106,19 @@ window.Quarto = {
 <link rel="stylesheet" href="../custom.css">
 </head>
 
-<body class="floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="floating nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Statistical Learning Tools</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -138,15 +135,14 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
-    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
@@ -184,11 +180,11 @@ window.Quarto = {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Borrowing control data: power, bias, fairness and Bayesian dynamic borrowing</h1>
+<h1 class="title">Thesis preparation: power, external controls, fairness and Bayesian dynamic borrowing</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Clinical Trials</div>
     <div class="quarto-category">Power</div>
@@ -226,8 +222,8 @@ window.Quarto = {
 <style>
 .task{border-left:5px solid #2c3e50;background:#f4f6f8;padding:.8rem 1rem;margin:1rem 0;border-radius:4px}
 .task::before{content:"✏️ Task";display:block;font-weight:700;color:#2c3e50;margin-bottom:.3rem}
-.caffe{border-left:5px solid #8e44ad;background:#f7f2fa;padding:.8rem 1rem;margin:1rem 0;border-radius:4px}
-.caffe::before{content:"Caffe's words";display:block;font-weight:700;color:#8e44ad;margin-bottom:.3rem}
+.sup{border-left:5px solid #8e44ad;background:#f7f2fa;padding:.8rem 1rem;margin:1rem 0;border-radius:4px}
+.sup::before{content:"Task from my supervisor";display:block;font-weight:700;color:#8e44ad;margin-bottom:.3rem}
 .trap{border-left:5px solid #c0392b;background:#fdf2f1;padding:.8rem 1rem;margin:1rem 0;border-radius:4px}
 .trap::before{content:"⚠️ Common trap";display:block;font-weight:700;color:#c0392b;margin-bottom:.3rem}
 .word{border-left:5px solid #16a085;background:#eefaf6;padding:.6rem 1rem;margin:1rem 0;border-radius:4px;font-size:.95em}
@@ -349,7 +345,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 <li>ICH E10 (2000). <em>Choice of control group and related issues in clinical trials</em>, section 2.5 (external control).</li>
 <li>EMA/CHMP (2006). <em>Guideline on clinical trials in small populations</em>, CHMP/EWP/83561/2005. <a href="https://www.ema.europa.eu/en/clinical-trials-small-populations-scientific-guideline">ema.europa.eu</a></li>
 </ul>
-<div class="caffe">
+<div class="sup">
 <p>Bayesian Dynamic Borrowing. Work to do by January.</p>
 <p>You will get stuck now and then. Try different ways to understand and move forward. If you spend half a day, say, without understanding, contact me directly!</p>
 </div>
@@ -419,7 +415,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 <div class="watch">
 <p><a href="https://www.youtube.com/watch?v=Ce-6R_gmHbA">How Statistical Power Works (NEJM Evidence)</a>: a short animated introduction to power in randomised trials. (Title checked; watch it as a warm-up, not as a source for formulas.)</p>
 </div>
-<div class="caffe">
+<div class="sup">
 <p>Build a model (as simply as possible) for calculating statistical power for a Randomised Clinical Trial (RCT). Introduce notation.</p>
 </div>
 <div class="task">
@@ -457,7 +453,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 <div class="out" id="pw-out"></div>
 <div style="font-size:.85em;color:#555">Grey = Z under H0 (no effect, but drift shifts it), blue = Z under H1. Dashed line = critical value. Shaded = rejection region under H1 (power). Benefit = negative δ.</div>
 </div>
-<div class="caffe">
+<div class="sup">
 <p>Calculate an alternative hypothesis effect size (for some residual standard deviation) so that Power=90% when the RCT has N=300 patients, randomised 1:1 to Treatment and Placebo control. Keep this effect size constant in the following.</p>
 </div>
 <div class="task">
@@ -487,10 +483,10 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 <p>Two separate levers: <span class="math inline">\(1/\sqrt{N}\)</span> (how many patients) and <span class="math inline">\(1/\sqrt{r(1-r)}\)</span> (how evenly they are split). The second factor is smallest at <span class="math inline">\(r = 1/2\)</span>.</p>
 <p><strong>From power to sample size.</strong> In A2 you solved the power equation for <span class="math inline">\(\delta\)</span>. Solving the same equation for <span class="math inline">\(N\)</span> instead gives the sample-size formula. That derivation is part of the task below.</p>
 <p><strong>Which α?</strong> Regulators often speak of a <strong>one-sided</strong> type 1 error of 2.5 %, which gives the same critical value as a two-sided 5 % test (1.96). “5 % instead of 2.5 %” then means a one-sided 5 % test (critical value 1.645). State on paper which reading you use.</p>
-<div class="caffe">
+<div class="sup">
 <p>What will the power be if we randomise 2:1 instead, so that we have 200 and 100 patients on Treatment and Control, respectively. Calculate this numerically; do not use simulations.</p>
 </div>
-<div class="caffe">
+<div class="sup">
 <p>Repetera grunderna för sannolikhetsberäkningar med normalfördelning, speciellt styrkeberäkning och stickprovsberäkning. Håll SD konstant per patient (strunta i skattning av standardavvikelsen och t-fördelning!) men variera stickprovsstorlek och andelen som randomiseras till Aktiv resp Placebo. Hur mycket minskar SE om du dubblar stickprovsstorleken? Hur ändras SE om du randomiserar 2:1? Hur ändras styrkan i dessa fall? Hur många fler patienter behövs om 2/3 får Aktiv istället för 50%? Hur många färre patienter behövs om typ 1 felet är 5% istället för 2,5%?</p>
 </div>
 <div class="task">
@@ -545,7 +541,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 <div class="trap">
 <p><strong><code>rnorm()</code> gives random draws, not probabilities.</strong> A probability comes from <code>pnorm()</code> (formula) or from <code>mean()</code> of TRUE/FALSE (simulation).</p>
 </div>
-<div class="caffe">
+<div class="sup">
 <p>Simulate power instead of calculating it numerically, for points 2-3 above.</p>
 </div>
 <div class="task">
@@ -578,7 +574,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 <div class="word">
 <p><strong>Bias</strong>: from French <em>biais</em>, “slant, oblique”. In the game of bowls a ball with a weight on one side runs on a slant: it misses in the same direction every time. That is the difference from random error.</p>
 </div>
-<div class="caffe">
+<div class="sup">
 <p>How would power be affected if we could just borrow 100 control group patients from an external data set (within simple frequentist framework)? What would the risks be?</p>
 </div>
 <div class="task">
@@ -616,7 +612,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 <section id="b2" class="level2 topic">
 <h2 class="topic anchored" data-anchor-id="b2">B2 What can go wrong with external controls</h2>
 <p>This section is <strong>not maths</strong>. The question is what happens if you treat old control data as if those patients had been randomised controls in your new trial. Randomisation guarantees that the two arms differ <em>only by chance and by treatment</em>. Every way in which external patients could differ systematically breaks that guarantee.</p>
-<div class="caffe">
+<div class="sup">
 <p>Fundera på vad man kan få för problem om man lånar kontrollgruppsdata från externa källor (t.ex. en gammal randomiserad studie, eller från ett register). Fundera brett på tänkbara svårigheter och bias. Denna punkt handlar inte om matematik! Använd inte “Bayesian Dynamic”, tänk helt enkelt på vad som skulle hända om du betraktar gamla kontrolldata som om de hade varit randomiserade kontroller i den nya studien.</p>
 </div>
 <div class="task">
@@ -660,7 +656,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 <p><strong>Orphan</strong>: Greek <em>orphanos</em>, “bereft”. Orphan drugs are “bereft” of a commercial sponsor because the market is small, which is why the EU and the US give them special incentives.</p>
 </div>
 <p><strong>Link to earlier reading.</strong> Lesson 10 (ethics of borrowing): Freedman (1987) on equipoise, the EMA reflection paper on extrapolation to children (2018), and Emanuel et al.&nbsp;(2000) on what makes clinical research ethical. A decision-theory view on choosing α: Isakov L, Lo AW, Montazerhodjat V (2019), Is the FDA too conservative or too aggressive? A Bayesian decision analysis of clinical trial design, <em>Journal of Econometrics</em> 211(1):117–136.</p>
-<div class="caffe">
+<div class="sup">
 <p>Grunna på vad som är rättvist för patienter med sällsynta sjukdomar. Vi kommer ha mycket mindre data om det finns 10.000 patienter i världen än om det är många miljoner. Hur stora krav ska vi då ha på att “bevisa” positiv effekt, på att säkerställa att läkemedlet är “säkert”? Använd det du kan från statsvetenskap, filosofi etc.</p>
 </div>
 <div class="task">
@@ -748,7 +744,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 <div class="trap">
 <p><strong>Same method, different parameter.</strong> Read carefully <em>which</em> parameter gets the mixture prior in each paper. The two papers use the same machinery for different things, and your supervisor’s questions are phrased for one of the two settings.</p>
 </div>
-<div class="caffe">
+<div class="sup">
 <p>[6-9 much harder] Read Best et al.&nbsp;(2021) and Section 2 of Burman et al.&nbsp;(2024).</p>
 <ol type="a">
 <li>What is the trial control mean?</li>
@@ -812,7 +808,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 </section>
 <section id="d3" class="level2 topic">
 <h2 class="topic anchored" data-anchor-id="d3">D3 Best’s model in your own notation</h2>
-<div class="caffe">
+<div class="sup">
 <p>Write Best’s model with your own notation.</p>
 </div>
 <div class="task">
@@ -840,7 +836,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 <div class="trap">
 <p><strong>Burman’s σ is not the patient SD.</strong> In Burman §2.1–2.2, <span class="math inline">\(\sigma\)</span> is the <em>standard error of the RCT control mean</em> (p.&nbsp;614: “the observed Control group estimate … is Normal(θ, σ)”). In part A, <span class="math inline">\(\sigma\)</span> was the SD per patient. Translate before you combine formulas, or the posterior will be wrong by a factor <span class="math inline">\(\sqrt n\)</span>.</p>
 </div>
-<div class="caffe">
+<div class="sup">
 <p>Using formula (1) in Burman et al., write an expression for the posterior distribution.</p>
 </div>
 <div class="task">
@@ -877,7 +873,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 <h2 class="topic anchored" data-anchor-id="d5">D5 Simulating the power of Best’s procedure</h2>
 <p><strong>Same recipe as A4, new analysis.</strong> Step 3 is now: compute the posterior from your D4 formulas and record TRUE if <span class="math inline">\(P(\delta &lt; 0 \mid \text{data}) &gt; 0.975\)</span>. Everything else (generate a fake trial, repeat, take the share, report <span class="math inline">\(\text{SE}_{MC}\)</span>) is the same. Because the posterior has a closed form, no MCMC is needed: one fake trial takes microseconds.</p>
 <p><strong>Decisions you must make and write down</strong> (they change the answer): the size <span class="math inline">\(n_E\)</span> of the external dataset, the prior weight <span class="math inline">\(w\)</span>, the vague component’s variance, and the decision threshold.</p>
-<div class="caffe">
+<div class="sup">
 <p>Start coding to simulate the power of Best’s procedure if we have a RCT (point 3), are borrowing control data from a large external dataset, and assume that there is zero true difference between RCT and external control means.</p>
 </div>
 <div class="task">
@@ -911,7 +907,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 <script>
 (function(){
   /* ---------- status per section ---------- */
-  var KEY='caffehw_status', st={};
+  var KEY='thesisprep_status', st={};
   try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   var secs=[].slice.call(document.querySelectorAll('section.topic'));
   function refresh(){
@@ -957,7 +953,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
   });
 
   /* ---------- stuck notes ---------- */
-  var SK='caffehw_stuck', notes={};
+  var SK='thesisprep_stuck', notes={};
   try{notes=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
   var areas=[].slice.call(document.querySelectorAll('textarea.stuck'));
   areas.forEach(function(a){a.value=notes[a.dataset.id]||'';a.addEventListener('input',function(){notes[a.dataset.id]=a.value;localStorage.setItem(SK,JSON.stringify(notes))})});
@@ -1128,13 +1124,12 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/johlobs\.github\.io\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1143,69 +1138,8 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1219,7 +1153,6 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1382,54 +1315,44 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1527,9 +1450,6 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">
