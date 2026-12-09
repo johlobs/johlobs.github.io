@@ -1,8 +1,8 @@
 ---
-title: "Borrowing control data: power, bias, fairness and Bayesian dynamic borrowing"
+title: "Thesis preparation: power, external controls, fairness and Bayesian dynamic borrowing"
 description: "A study page for a thesis homework set: power and sample size with the normal distribution, simulation of power, the risks of external controls, fairness for rare diseases, and Bayesian dynamic borrowing with a robust mixture prior (Best et al. 2021, Burman et al. 2024). Theory, hint ladders, check values, drills and paper tasks; no finished solutions."
 date: 2026-12-09
-image: ../images/caffe-homework.png
+image: ../images/thesis-preparation.png
 categories: [Clinical Trials, Power, Bayesian Borrowing, Ethics, R]
 format:
   html:
@@ -16,8 +16,8 @@ format:
 <style>
 .task{border-left:5px solid #2c3e50;background:#f4f6f8;padding:.8rem 1rem;margin:1rem 0;border-radius:4px}
 .task::before{content:"✏️ Task";display:block;font-weight:700;color:#2c3e50;margin-bottom:.3rem}
-.caffe{border-left:5px solid #8e44ad;background:#f7f2fa;padding:.8rem 1rem;margin:1rem 0;border-radius:4px}
-.caffe::before{content:"Caffe's words";display:block;font-weight:700;color:#8e44ad;margin-bottom:.3rem}
+.sup{border-left:5px solid #8e44ad;background:#f7f2fa;padding:.8rem 1rem;margin:1rem 0;border-radius:4px}
+.sup::before{content:"Task from my supervisor";display:block;font-weight:700;color:#8e44ad;margin-bottom:.3rem}
 .trap{border-left:5px solid #c0392b;background:#fdf2f1;padding:.8rem 1rem;margin:1rem 0;border-radius:4px}
 .trap::before{content:"⚠️ Common trap";display:block;font-weight:700;color:#c0392b;margin-bottom:.3rem}
 .word{border-left:5px solid #16a085;background:#eefaf6;padding:.6rem 1rem;margin:1rem 0;border-radius:4px;font-size:.95em}
@@ -102,7 +102,7 @@ h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
 - ICH E10 (2000). *Choice of control group and related issues in clinical trials*, section 2.5 (external control).
 - EMA/CHMP (2006). *Guideline on clinical trials in small populations*, CHMP/EWP/83561/2005. [ema.europa.eu](https://www.ema.europa.eu/en/clinical-trials-small-populations-scientific-guideline)
 
-::: {.caffe}
+::: {.sup}
 Bayesian Dynamic Borrowing. Work to do by January.
 
 You will get stuck now and then. Try different ways to understand and move forward. If you spend half a day, say, without understanding, contact me directly!
@@ -151,7 +151,7 @@ $$\hat\delta \sim \text{Normal}\!\left(\delta,\ \text{SE}^2\right), \qquad \text
 [How Statistical Power Works (NEJM Evidence)](https://www.youtube.com/watch?v=Ce-6R_gmHbA): a short animated introduction to power in randomised trials. (Title checked; watch it as a warm-up, not as a source for formulas.)
 :::
 
-::: {.caffe}
+::: {.sup}
 Build a model (as simply as possible) for calculating statistical power for a Randomised Clinical Trial (RCT). Introduce notation.
 :::
 
@@ -198,7 +198,7 @@ Use the explorer below *after* you have done the paper tasks, to see the curves 
 </div>
 ```
 
-::: {.caffe}
+::: {.sup}
 Calculate an alternative hypothesis effect size (for some residual standard deviation) so that Power=90% when the RCT has N=300 patients, randomised 1:1 to Treatment and Placebo control. Keep this effect size constant in the following.
 :::
 
@@ -237,11 +237,11 @@ Two separate levers: $1/\sqrt{N}$ (how many patients) and $1/\sqrt{r(1-r)}$ (how
 
 **Which α?** Regulators often speak of a **one-sided** type 1 error of 2.5 %, which gives the same critical value as a two-sided 5 % test (1.96). "5 % instead of 2.5 %" then means a one-sided 5 % test (critical value 1.645). State on paper which reading you use.
 
-::: {.caffe}
+::: {.sup}
 What will the power be if we randomise 2:1 instead, so that we have 200 and 100 patients on Treatment and Control, respectively. Calculate this numerically; do not use simulations.
 :::
 
-::: {.caffe}
+::: {.sup}
 Repetera grunderna för sannolikhetsberäkningar med normalfördelning, speciellt styrkeberäkning och stickprovsberäkning. Håll SD konstant per patient (strunta i skattning av standardavvikelsen och t-fördelning!) men variera stickprovsstorlek och andelen som randomiseras till Aktiv resp Placebo. Hur mycket minskar SE om du dubblar stickprovsstorleken? Hur ändras SE om du randomiserar 2:1? Hur ändras styrkan i dessa fall? Hur många fler patienter behövs om 2/3 får Aktiv istället för 50%? Hur många färre patienter behövs om typ 1 felet är 5% istället för 2,5%?
 :::
 
@@ -311,7 +311,7 @@ a) factor $1/\sqrt 2 = 0.707$, SE falls by about 29 %. b) factor $\sqrt{9/8} = 1
 **`rnorm()` gives random draws, not probabilities.** A probability comes from `pnorm()` (formula) or from `mean()` of TRUE/FALSE (simulation).
 :::
 
-::: {.caffe}
+::: {.sup}
 Simulate power instead of calculating it numerically, for points 2-3 above.
 :::
 
@@ -350,7 +350,7 @@ With $R = 10\,000$, $\text{SE}_{MC} \approx 0.003$. You should land within about
 **Bias**: from French *biais*, "slant, oblique". In the game of bowls a ball with a weight on one side runs on a slant: it misses in the same direction every time. That is the difference from random error.
 :::
 
-::: {.caffe}
+::: {.sup}
 How would power be affected if we could just borrow 100 control group patients from an external data set (within simple frequentist framework)? What would the risks be?
 :::
 
@@ -389,7 +389,7 @@ a) SE = 0.100, power ≈ 0.963 (up from 0.863). b) $E[\hat\delta] = \delta - d\c
 
 This section is **not maths**. The question is what happens if you treat old control data as if those patients had been randomised controls in your new trial. Randomisation guarantees that the two arms differ *only by chance and by treatment*. Every way in which external patients could differ systematically breaks that guarantee.
 
-::: {.caffe}
+::: {.sup}
 Fundera på vad man kan få för problem om man lånar kontrollgruppsdata från externa källor (t.ex. en gammal randomiserad studie, eller från ett register). Fundera brett på tänkbara svårigheter och bias. Denna punkt handlar inte om matematik! Använd inte "Bayesian Dynamic", tänk helt enkelt på vad som skulle hända om du betraktar gamla kontrolldata som om de hade varit randomiserade kontroller i den nya studien.
 :::
 
@@ -441,7 +441,7 @@ After your list is done, compare it with Pocock's (1976) six conditions for when
 
 **Link to earlier reading.** Lesson 10 (ethics of borrowing): Freedman (1987) on equipoise, the EMA reflection paper on extrapolation to children (2018), and Emanuel et al. (2000) on what makes clinical research ethical. A decision-theory view on choosing α: Isakov L, Lo AW, Montazerhodjat V (2019), Is the FDA too conservative or too aggressive? A Bayesian decision analysis of clinical trial design, *Journal of Econometrics* 211(1):117–136.
 
-::: {.caffe}
+::: {.sup}
 Grunna på vad som är rättvist för patienter med sällsynta sjukdomar. Vi kommer ha mycket mindre data om det finns 10.000 patienter i världen än om det är många miljoner. Hur stora krav ska vi då ha på att "bevisa" positiv effekt, på att säkerställa att läkemedlet är "säkert"? Använd det du kan från statsvetenskap, filosofi etc.
 :::
 
@@ -498,7 +498,7 @@ There is no single right answer. Check your text against this list: a clear posi
 **Same method, different parameter.** Read carefully *which* parameter gets the mixture prior in each paper. The two papers use the same machinery for different things, and your supervisor's questions are phrased for one of the two settings.
 :::
 
-::: {.caffe}
+::: {.sup}
 [6-9 much harder] Read Best et al. (2021) and Section 2 of Burman et al. (2024).
 
 a. What is the trial control mean?
@@ -574,7 +574,7 @@ The posterior always lies between prior mean and data, closer to whichever has m
 
 ## D3 Best's model in your own notation {#d3 .topic}
 
-::: {.caffe}
+::: {.sup}
 Write Best's model with your own notation.
 :::
 
@@ -607,7 +607,7 @@ Self-check: every symbol is defined once; you state which variances are *per pat
 **Burman's σ is not the patient SD.** In Burman §2.1–2.2, $\sigma$ is the *standard error of the RCT control mean* (p. 614: "the observed Control group estimate … is Normal(θ, σ)"). In part A, $\sigma$ was the SD per patient. Translate before you combine formulas, or the posterior will be wrong by a factor $\sqrt n$.
 :::
 
-::: {.caffe}
+::: {.sup}
 Using formula (1) in Burman et al., write an expression for the posterior distribution.
 :::
 
@@ -656,7 +656,7 @@ Test your expression on Burman's Figure 1 (p. 615): both RCT arms 200 patients, 
 
 **Decisions you must make and write down** (they change the answer): the size $n_E$ of the external dataset, the prior weight $w$, the vague component's variance, and the decision threshold.
 
-::: {.caffe}
+::: {.sup}
 Start coding to simulate the power of Best's procedure if we have a RCT (point 3), are borrowing control data from a large external dataset, and assume that there is zero true difference between RCT and external control means.
 :::
 
@@ -699,7 +699,7 @@ Write a short e-mail (in your own words) with: what you have done (tasks and mai
 <script>
 (function(){
   /* ---------- status per section ---------- */
-  var KEY='caffehw_status', st={};
+  var KEY='thesisprep_status', st={};
   try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   var secs=[].slice.call(document.querySelectorAll('section.topic'));
   function refresh(){
@@ -745,7 +745,7 @@ Write a short e-mail (in your own words) with: what you have done (tasks and mai
   });
 
   /* ---------- stuck notes ---------- */
-  var SK='caffehw_stuck', notes={};
+  var SK='thesisprep_stuck', notes={};
   try{notes=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
   var areas=[].slice.call(document.querySelectorAll('textarea.stuck'));
   areas.forEach(function(a){a.value=notes[a.dataset.id]||'';a.addEventListener('input',function(){notes[a.dataset.id]=a.value;localStorage.setItem(SK,JSON.stringify(notes))})});
