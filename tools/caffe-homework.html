@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-09">
+<meta name="description" content="A study page for a thesis homework set: power and sample size with the normal distribution, simulation of power, the risks of external controls, fairness for rare diseases, and Bayesian dynamic borrowing with a robust mixture prior (Best et al.&nbsp;2021, Burman et al.&nbsp;2024). Theory, hint ladders, check values, drills and paper tasks; no finished solutions.">
+
+<title>Borrowing control data: power, bias, fairness and Bayesian dynamic borrowing – Statistical Learning Tools</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-6b423f165eeea3787de40cb4f8e821c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../custom.css">
+</head>
+
+<body class="floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Statistical Learning Tools</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Tools</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#s0" id="toc-s0" class="nav-link active" data-scroll-target="#s0">0 Introduction</a></li>
+  <li><a href="#part-a-power-and-sample-size-with-the-normal-distribution" id="toc-part-a-power-and-sample-size-with-the-normal-distribution" class="nav-link" data-scroll-target="#part-a-power-and-sample-size-with-the-normal-distribution">Part A · Power and sample size with the normal distribution</a>
+  <ul class="collapse">
+  <li><a href="#a1" id="toc-a1" class="nav-link" data-scroll-target="#a1">A1 The model and notation</a></li>
+  <li><a href="#a2" id="toc-a2" class="nav-link" data-scroll-target="#a2">A2 Two curves, one threshold: the effect size for 90 % power</a></li>
+  <li><a href="#a3" id="toc-a3" class="nav-link" data-scroll-target="#a3">A3 Allocation, sample size and α</a></li>
+  <li><a href="#a4" id="toc-a4" class="nav-link" data-scroll-target="#a4">A4 Simulating power</a></li>
+  </ul></li>
+  <li><a href="#part-b-borrowing-external-controls" id="toc-part-b-borrowing-external-controls" class="nav-link" data-scroll-target="#part-b-borrowing-external-controls">Part B · Borrowing external controls</a>
+  <ul class="collapse">
+  <li><a href="#b1" id="toc-b1" class="nav-link" data-scroll-target="#b1">B1 The frequentist calculation</a></li>
+  <li><a href="#b2" id="toc-b2" class="nav-link" data-scroll-target="#b2">B2 What can go wrong with external controls</a></li>
+  </ul></li>
+  <li><a href="#part-c-fairness-for-patients-with-rare-diseases" id="toc-part-c-fairness-for-patients-with-rare-diseases" class="nav-link" data-scroll-target="#part-c-fairness-for-patients-with-rare-diseases">Part C · Fairness for patients with rare diseases</a>
+  <ul class="collapse">
+  <li><a href="#c1" id="toc-c1" class="nav-link" data-scroll-target="#c1">C1 What is fair evidence when there are few patients?</a></li>
+  </ul></li>
+  <li><a href="#part-d-bayesian-dynamic-borrowing" id="toc-part-d-bayesian-dynamic-borrowing" class="nav-link" data-scroll-target="#part-d-bayesian-dynamic-borrowing">Part D · Bayesian dynamic borrowing</a>
+  <ul class="collapse">
+  <li><a href="#d1" id="toc-d1" class="nav-link" data-scroll-target="#d1">D1 Reading Best et al.&nbsp;(2021) and Burman et al.&nbsp;(2024)</a></li>
+  <li><a href="#d2" id="toc-d2" class="nav-link" data-scroll-target="#d2">D2 Bayesian building blocks: one normal prior, then a mixture</a></li>
+  <li><a href="#d3" id="toc-d3" class="nav-link" data-scroll-target="#d3">D3 Best’s model in your own notation</a></li>
+  <li><a href="#d4" id="toc-d4" class="nav-link" data-scroll-target="#d4">D4 The posterior with Burman’s formula (1)</a></li>
+  <li><a href="#d5" id="toc-d5" class="nav-link" data-scroll-target="#d5">D5 Simulating the power of Best’s procedure</a></li>
+  <li><a href="#s9" id="toc-s9" class="nav-link" data-scroll-target="#s9">Closing: a message to your supervisor</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Borrowing control data: power, bias, fairness and Bayesian dynamic borrowing</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Clinical Trials</div>
+    <div class="quarto-category">Power</div>
+    <div class="quarto-category">Bayesian Borrowing</div>
+    <div class="quarto-category">Ethics</div>
+    <div class="quarto-category">R</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    A study page for a thesis homework set: power and sample size with the normal distribution, simulation of power, the risks of external controls, fairness for rare diseases, and Bayesian dynamic borrowing with a robust mixture prior (Best et al.&nbsp;2021, Burman et al.&nbsp;2024). Theory, hint ladders, check values, drills and paper tasks; no finished solutions.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 9, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+.task{border-left:5px solid #2c3e50;background:#f4f6f8;padding:.8rem 1rem;margin:1rem 0;border-radius:4px}
+.task::before{content:"✏️ Task";display:block;font-weight:700;color:#2c3e50;margin-bottom:.3rem}
+.caffe{border-left:5px solid #8e44ad;background:#f7f2fa;padding:.8rem 1rem;margin:1rem 0;border-radius:4px}
+.caffe::before{content:"Caffe's words";display:block;font-weight:700;color:#8e44ad;margin-bottom:.3rem}
+.trap{border-left:5px solid #c0392b;background:#fdf2f1;padding:.8rem 1rem;margin:1rem 0;border-radius:4px}
+.trap::before{content:"⚠️ Common trap";display:block;font-weight:700;color:#c0392b;margin-bottom:.3rem}
+.word{border-left:5px solid #16a085;background:#eefaf6;padding:.6rem 1rem;margin:1rem 0;border-radius:4px;font-size:.95em}
+.word::before{content:"📜 Where the word comes from";display:block;font-weight:700;color:#16a085;margin-bottom:.2rem}
+.watch{border-left:5px solid #e67e22;background:#fff6ec;padding:.6rem 1rem;margin:1rem 0;border-radius:4px}
+.watch::before{content:"▶️ Optional watch";display:block;font-weight:700;color:#e67e22;margin-bottom:.2rem}
+.hint,.check{border:1px dashed #95a5a6;padding:.6rem 1rem;margin:.4rem 0;border-radius:4px;background:#fff}
+.check{border-color:#27ae60}
+.reveal-btn{margin:.3rem .4rem .3rem 0;padding:.25rem .7rem;border:1px solid #7f8c8d;border-radius:4px;background:#fff;cursor:pointer;font-size:.9em}
+.reveal-btn:hover{background:#ecf0f1}
+.reveal-btn.check-btn{border-color:#27ae60;color:#1e8449}
+.topic-bar{display:flex;gap:.4rem;align-items:center;margin:.2rem 0 1rem;font-size:.85em}
+.topic-bar button{padding:.15rem .6rem;border:1px solid #bdc3c7;border-radius:12px;background:#fff;cursor:pointer}
+.topic-bar button.on.s-doing{background:#f9e79f;border-color:#d4ac0d}
+.topic-bar button.on.s-done{background:#abebc6;border-color:#239b56}
+h2.st-doing{border-left:6px solid #f4d03f;padding-left:.4rem}
+h2.st-done{border-left:6px solid #2ecc71;padding-left:.4rem}
+#hw-progress{background:#ecf0f1;border-radius:8px;height:14px;overflow:hidden;margin:.3rem 0}
+#hw-progress div{background:#27ae60;height:100%;width:0}
+.stuck{width:100%;min-height:4.5em;border:1px solid #bdc3c7;border-radius:4px;padding:.4rem;font-family:inherit;font-size:.95em}
+.stuck-label{font-weight:600;color:#8e44ad;margin-top:.6rem;display:block}
+.drill{border:2px solid #2980b9;border-radius:8px;padding:.8rem 1rem;margin:1rem 0;background:#f5faff}
+.drill h4{margin-top:0;color:#2471a3}
+.drill input{width:7em;margin:0 .3rem;padding:.15rem .3rem}
+.drill .fb{margin-top:.4rem;font-weight:600}
+.drill .sol{margin-top:.4rem;display:none;background:#fff;border:1px solid #aed6f1;padding:.5rem;border-radius:4px}
+.widget{border:2px solid #34495e;border-radius:8px;padding:.8rem;margin:1rem 0;background:#fbfcfc}
+.widget label{display:inline-block;margin:.2rem .8rem .2rem 0;font-size:.9em}
+.widget input[type=number]{width:5.5em}
+.widget .out{font-family:monospace;margin-top:.4rem}
+</style>
+<div id="hw-top">
+<p><strong>Your progress:</strong> <span id="hw-count">0</span> of <span id="hw-total">0</span> sections done.</p>
+<div id="hw-progress">
+<div>
+
+</div>
+</div>
+</div>
+<section id="s0" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="s0">0 Introduction</h2>
+<p><strong>What this page is for.</strong> It gives you the concepts and formulas you need to solve the homework yourself, and guides you through the process. It does <strong>not</strong> give finished solutions: the point of the homework is that you work through the maths and the code, and that your supervisor can see where you get stuck. Use this page as your formula sheet and reading guide.</p>
+<p><strong>What you should be able to do afterwards</strong> (the learning goals, as I read the homework):</p>
+<ol type="1">
+<li>Build a power calculation for an RCT from first principles: model, notation, the sampling distribution of the estimate under H0 and H1, and how the standard error (SE) drives power and sample size.</li>
+<li>Use simulation to check an analytic result, and know how precise a simulation is (Monte Carlo error). You need this again in the last task.</li>
+<li>See what borrowing external controls buys (a smaller SE) and what it costs (bias, inflated type 1 error), and think broadly about why external controls differ from randomised ones.</li>
+<li>Reason about what is fair evidence for patients with rare diseases.</li>
+<li>Read a methods paper and write its model in your own notation.</li>
+<li>Update a normal prior with normal data, and understand how a robust mixture prior moves its weight.</li>
+<li>Simulate the operating characteristics (power, type 1 error) of a Bayesian decision rule.</li>
+</ol>
+<p><strong>How to work</strong></p>
+<ul>
+<li>Derivations, formulas, sketches and reflections: <strong>on paper</strong>.</li>
+<li>Simulations (tasks 4 and 9): code them yourself in your own Quarto file. This page gives steps and check values, never finished code.</li>
+<li>Every task has a <strong>hint ladder</strong>: open one hint at a time, and only when you are stuck. Then compare with the <strong>check value</strong>.</li>
+<li>Under each task there is a box <strong>“Where I got stuck”</strong>. Write a line or two there: your supervisor wants to know exactly where you get stuck. The text is saved in this browser. At the end of the page you can copy all notes at once.</li>
+<li>Mark each section as <em>in progress</em> or <em>done</em> with the buttons under the heading.</li>
+</ul>
+<p><strong>Time.</strong> About 7–8 focused passes of about 2 hours:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Content</th>
+<th>Passes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1–A2</td>
+<td>Model, notation, power formula (tasks 1–2)</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>A3–A4</td>
+<td>Allocation, sample size, α; simulation (task 3, mail question 1, task 4)</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>B</td>
+<td>External controls: the frequentist calculation and what can go wrong (task 5, mail question 2)</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>C</td>
+<td>Fairness for rare diseases (mail question 3)</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>D1</td>
+<td>Reading Best et al.&nbsp;(2021) and Burman et al.&nbsp;(2024), section 2 (task 6)</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>D2–D4</td>
+<td>Bayesian updating, mixture priors, Best’s model, the posterior (tasks 7–8)</td>
+<td>1–2</td>
+</tr>
+<tr class="odd">
+<td>D5</td>
+<td>Simulating the power of Best’s procedure (task 9)</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sources used on this page</strong> (all published):</p>
+<ul>
+<li>Best N, Price RG, Pouliquen IJ, Keene ON (2021). Assessing efficacy in important subgroups in confirmatory trials: an example using Bayesian dynamic borrowing. <em>Pharmaceutical Statistics</em> 20(3):551–562. <a href="https://doi.org/10.1002/pst.2093">doi:10.1002/pst.2093</a></li>
+<li>Burman C-F, Hermansson E, Bock D, Franzén S, Svensson D (2024). Digital twins and Bayesian dynamic borrowing: two recent approaches for incorporating historical control data. <em>Pharmaceutical Statistics</em> 23(5). Section 2, pp.&nbsp;613–617. <a href="https://doi.org/10.1002/pst.2376">doi:10.1002/pst.2376</a></li>
+<li>Weber S, Li Y, Seaman JW, Kakizume T, Schmidli H (2021). Applying meta-analytic-predictive priors with the R Bayesian evidence synthesis tools. <em>Journal of Statistical Software</em> 100(19). (Optional: the RBesT package.)</li>
+<li>Pocock SJ (1976). The combination of randomized and historical controls in clinical trials. <em>Journal of Chronic Diseases</em> 29:175–188.</li>
+<li>ICH E10 (2000). <em>Choice of control group and related issues in clinical trials</em>, section 2.5 (external control).</li>
+<li>EMA/CHMP (2006). <em>Guideline on clinical trials in small populations</em>, CHMP/EWP/83561/2005. <a href="https://www.ema.europa.eu/en/clinical-trials-small-populations-scientific-guideline">ema.europa.eu</a></li>
+</ul>
+<div class="caffe">
+<p>Bayesian Dynamic Borrowing. Work to do by January.</p>
+<p>You will get stuck now and then. Try different ways to understand and move forward. If you spend half a day, say, without understanding, contact me directly!</p>
+</div>
+<label class="stuck-label">Where I got stuck (general)</label>
+<textarea class="stuck" data-id="general"></textarea>
+</section>
+<section id="part-a-power-and-sample-size-with-the-normal-distribution" class="level1">
+<h1>Part A · Power and sample size with the normal distribution</h1>
+<section id="a1" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="a1">A1 The model and notation</h2>
+<p><strong>The simplest model for a two-arm RCT.</strong> Each patient’s outcome is a continuous measurement (for example a symptom score, lower is better).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(i \in \{C, T\}\)</span></td>
+<td>arm: control (placebo) or treatment (active)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(j = 1, \dots, n_i\)</span></td>
+<td>patient within arm <span class="math inline">\(i\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(Y_{ij}\)</span></td>
+<td>outcome of patient <span class="math inline">\(j\)</span> in arm <span class="math inline">\(i\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mu_C,\ \mu_T\)</span></td>
+<td>true mean outcome in each arm</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\sigma\)</span></td>
+<td>standard deviation <strong>per patient</strong>, the same in both arms and treated as known</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\delta = \mu_T - \mu_C\)</span></td>
+<td>the true treatment effect (what we want to know)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(n_C,\ n_T,\ N = n_C + n_T\)</span></td>
+<td>sample sizes</td>
+</tr>
+</tbody>
+</table>
+<p>Model: <span class="math inline">\(Y_{ij} \sim \text{Normal}(\mu_i,\ \sigma^2)\)</span>, all patients independent.</p>
+<p><strong>From patients to the estimate.</strong> We never test individual patients; we test the <strong>estimate</strong> <span class="math inline">\(\hat\delta = \bar Y_T - \bar Y_C\)</span>. Because each mean is a sum of normal variables divided by <span class="math inline">\(n\)</span>, <span class="math inline">\(\bar Y_i \sim \text{Normal}(\mu_i, \sigma^2/n_i)\)</span>, and the difference of two independent normal variables is normal with the variances added:</p>
+<p><span class="math display">\[\hat\delta \sim \text{Normal}\!\left(\delta,\ \text{SE}^2\right), \qquad \text{SE} = \sigma\sqrt{\frac{1}{n_T} + \frac{1}{n_C}}.\]</span></p>
+<p><strong>Test statistic.</strong> <span class="math inline">\(Z = \hat\delta / \text{SE}\)</span>. Under <span class="math inline">\(H_0: \delta = 0\)</span>, <span class="math inline">\(Z \sim \text{Normal}(0, 1)\)</span>. Under a specific alternative <span class="math inline">\(\delta\)</span>, <span class="math inline">\(Z \sim \text{Normal}(\delta/\text{SE},\ 1)\)</span>: the same bell, moved by <span class="math inline">\(\delta/\text{SE}\)</span>.</p>
+<div class="trap">
+<p><strong>Three different spreads.</strong> <span class="math inline">\(\sigma\)</span> is the spread of <em>patients</em>. <span class="math inline">\(\sigma/\sqrt{n_i}\)</span> is the spread of <em>one arm’s mean</em>. <span class="math inline">\(\text{SE} = \sigma\sqrt{1/n_T + 1/n_C}\)</span> is the spread of the <em>difference</em> <span class="math inline">\(\hat\delta\)</span>. Power depends on the last one.</p>
+</div>
+<div class="trap">
+<p><strong>The variance does not change with group size.</strong> A smaller arm does not make <span class="math inline">\(\sigma\)</span> bigger. <span class="math inline">\(\sigma\)</span> belongs to the disease and the measurement; group size only changes the SE of that arm’s mean.</p>
+</div>
+<div class="word">
+<p><strong>Standard error</strong>: “error” from Latin <em>errare</em>, to wander. The SE says how far an estimate wanders from the truth from one hypothetical trial to the next.</p>
+</div>
+<div class="watch">
+<p><a href="https://www.youtube.com/watch?v=Ce-6R_gmHbA">How Statistical Power Works (NEJM Evidence)</a>: a short animated introduction to power in randomised trials. (Title checked; watch it as a warm-up, not as a source for formulas.)</p>
+</div>
+<div class="caffe">
+<p>Build a model (as simply as possible) for calculating statistical power for a Randomised Clinical Trial (RCT). Introduce notation.</p>
+</div>
+<div class="task">
+<p>On paper: write the model, the estimator and its SE, the hypotheses, the test statistic, the rejection rule and an expression for power. Use one notation throughout, and decide on the direction of a beneficial effect (is benefit <span class="math inline">\(\delta &lt; 0\)</span> or <span class="math inline">\(\delta &gt; 0\)</span>?).</p>
+</div>
+<div class="hints">
+<div class="hint">
+<p>Start from one patient: what distribution does <span class="math inline">\(Y_{ij}\)</span> have? Then one arm’s mean, then the difference.</p>
+</div>
+<div class="hint">
+<p>The rejection rule is about <span class="math inline">\(Z\)</span>, not about <span class="math inline">\(\hat\delta\)</span> or a coefficient. With benefit = <span class="math inline">\(\delta &lt; 0\)</span>, a two-sided 5 % test rejects in the left tail when <span class="math inline">\(Z &lt; -z_{1-\alpha/2}\)</span> (and in the right tail when <span class="math inline">\(Z &gt; z_{1-\alpha/2}\)</span>, which almost never happens under a beneficial <span class="math inline">\(\delta\)</span>).</p>
+</div>
+<div class="hint">
+<p>Power = <span class="math inline">\(P(\text{reject } H_0 \mid \delta)\)</span>. Write it as an area under the H1 curve of <span class="math inline">\(Z\)</span>, then standardise: if <span class="math inline">\(Z \sim N(\delta/\text{SE}, 1)\)</span>, then <span class="math inline">\(Z - \delta/\text{SE} \sim N(0,1)\)</span>.</p>
+</div>
+</div>
+<div class="check">
+<p>With benefit <span class="math inline">\(\delta &lt; 0\)</span> and ignoring the opposite tail: <span class="math inline">\(\text{Power} = \Phi\!\left(-z_{1-\alpha/2} - \dfrac{\delta}{\text{SE}}\right)\)</span>. Your expression must have exactly one <span class="math inline">\(\Phi\)</span>, the critical value and <span class="math inline">\(\delta/\text{SE}\)</span>.</p>
+</div>
+<label class="stuck-label">Where I got stuck (task 1)</label>
+<textarea class="stuck" data-id="t1"></textarea>
+</section>
+<section id="a2" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="a2">A2 Two curves, one threshold: the effect size for 90 % power</h2>
+<p>The picture behind every power calculation: <strong>two bells for <span class="math inline">\(Z\)</span></strong>, one under <span class="math inline">\(H_0\)</span> (centred at 0) and one under <span class="math inline">\(H_1\)</span> (centred at <span class="math inline">\(\delta/\text{SE}\)</span>). The critical value is fixed by <span class="math inline">\(H_0\)</span> alone. Power is the area under the <strong>H1</strong> bell on the rejection side.</p>
+<p>Use the explorer below <em>after</em> you have done the paper tasks, to see the curves move. The fields for external controls and drift belong to part B; leave them at 0 for now.</p>
+<div class="widget" id="pw">
+<label>n treatment <input type="number" id="pw-nt" value="150" min="2"></label>
+<label>n control <input type="number" id="pw-nc" value="150" min="2"></label>
+<label>δ/σ (effect in SD units) <input type="number" id="pw-d" value="-0.374" step="0.01"></label>
+<label>one-sided α <input type="number" id="pw-a" value="0.025" step="0.005" min="0.001" max="0.2"></label><br>
+<label>external controls (part B) <input type="number" id="pw-ne" value="0" min="0"></label>
+<label>drift of external controls, d/σ (part B) <input type="number" id="pw-dr" value="0" step="0.05"></label>
+<canvas id="pw-canvas" width="720" height="260" style="width:100%;max-width:720px"></canvas>
+<div class="out" id="pw-out"></div>
+<div style="font-size:.85em;color:#555">Grey = Z under H0 (no effect, but drift shifts it), blue = Z under H1. Dashed line = critical value. Shaded = rejection region under H1 (power). Benefit = negative δ.</div>
+</div>
+<div class="caffe">
+<p>Calculate an alternative hypothesis effect size (for some residual standard deviation) so that Power=90% when the RCT has N=300 patients, randomised 1:1 to Treatment and Placebo control. Keep this effect size constant in the following.</p>
+</div>
+<div class="task">
+<p>On paper: solve your power expression for <span class="math inline">\(\delta\)</span>. Express the answer both as <span class="math inline">\(\delta/\text{SE}\)</span> (distance between the bells, in SE units) and as <span class="math inline">\(\delta/\sigma\)</span> (standardised effect size). Then check the numbers in your own Quarto file.</p>
+</div>
+<div class="hints">
+<div class="hint">
+<p><span class="math inline">\(\Phi(x) = 0.90\)</span> means <span class="math inline">\(x = z_{0.90}\)</span>. Set the inside of your <span class="math inline">\(\Phi\)</span> equal to <span class="math inline">\(z_{0.90}\)</span>.</p>
+</div>
+<div class="hint">
+<p>You get <span class="math inline">\(\delta/\text{SE} = -(z_{1-\alpha/2} + z_{1-\beta})\)</span>. Now plug in SE for 150 + 150 patients with <span class="math inline">\(\sigma = 1\)</span>.</p>
+</div>
+<div class="hint">
+<p><span class="math inline">\(\delta/\text{SE}\)</span> and <span class="math inline">\(\delta/\sigma\)</span> are linked by <span class="math inline">\(\text{SE}/\sigma = \sqrt{1/n_T + 1/n_C}\)</span>.</p>
+</div>
+</div>
+<div class="check">
+<p><span class="math inline">\(\delta/\text{SE} = -3.24\)</span>; with <span class="math inline">\(\sigma = 1\)</span>, SE <span class="math inline">\(= 0.1155\)</span> and <span class="math inline">\(\delta = -0.374\)</span> (so <span class="math inline">\(\delta/\sigma = -0.374\)</span>, a standardised effect of 0.374).</p>
+</div>
+<label class="stuck-label">Where I got stuck (task 2)</label>
+<textarea class="stuck" data-id="t2"></textarea>
+</section>
+<section id="a3" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="a3">A3 Allocation, sample size and α</h2>
+<p><strong>SE as a function of total size and allocation.</strong> Let <span class="math inline">\(r = n_T/N\)</span> be the share randomised to treatment. Then</p>
+<p><span class="math display">\[\text{SE} = \sigma\sqrt{\frac{1}{rN} + \frac{1}{(1-r)N}} = \frac{\sigma}{\sqrt{N}}\cdot\frac{1}{\sqrt{r(1-r)}}.\]</span></p>
+<p>Two separate levers: <span class="math inline">\(1/\sqrt{N}\)</span> (how many patients) and <span class="math inline">\(1/\sqrt{r(1-r)}\)</span> (how evenly they are split). The second factor is smallest at <span class="math inline">\(r = 1/2\)</span>.</p>
+<p><strong>From power to sample size.</strong> In A2 you solved the power equation for <span class="math inline">\(\delta\)</span>. Solving the same equation for <span class="math inline">\(N\)</span> instead gives the sample-size formula. That derivation is part of the task below.</p>
+<p><strong>Which α?</strong> Regulators often speak of a <strong>one-sided</strong> type 1 error of 2.5 %, which gives the same critical value as a two-sided 5 % test (1.96). “5 % instead of 2.5 %” then means a one-sided 5 % test (critical value 1.645). State on paper which reading you use.</p>
+<div class="caffe">
+<p>What will the power be if we randomise 2:1 instead, so that we have 200 and 100 patients on Treatment and Control, respectively. Calculate this numerically; do not use simulations.</p>
+</div>
+<div class="caffe">
+<p>Repetera grunderna för sannolikhetsberäkningar med normalfördelning, speciellt styrkeberäkning och stickprovsberäkning. Håll SD konstant per patient (strunta i skattning av standardavvikelsen och t-fördelning!) men variera stickprovsstorlek och andelen som randomiseras till Aktiv resp Placebo. Hur mycket minskar SE om du dubblar stickprovsstorleken? Hur ändras SE om du randomiserar 2:1? Hur ändras styrkan i dessa fall? Hur många fler patienter behövs om 2/3 får Aktiv istället för 50%? Hur många färre patienter behövs om typ 1 felet är 5% istället för 2,5%?</p>
+</div>
+<div class="task">
+<p>On paper, keep <span class="math inline">\(\sigma = 1\)</span> and <span class="math inline">\(\delta = -0.374\)</span> from A2:</p>
+<p>a) By what factor (and by how many per cent) does SE change if <span class="math inline">\(N\)</span> is doubled from 300 to 600 (still 1:1)?</p>
+<p>b) By what factor does SE change if <span class="math inline">\(N = 300\)</span> is randomised 2:1 instead of 1:1?</p>
+<p>c) What is the power in a) and in b)?</p>
+<p>d) Derive a formula for the total <span class="math inline">\(N\)</span> needed for power <span class="math inline">\(1-\beta\)</span> at one-sided level <span class="math inline">\(\alpha\)</span>, with allocation <span class="math inline">\(r\)</span>.</p>
+<p>e) How many more patients are needed if 2/3 get active treatment instead of 1/2 (same power 90 %)?</p>
+<p>f) How many fewer patients are needed if the one-sided type 1 error is 5 % instead of 2.5 %?</p>
+<p>g) In one sentence each: <em>why</em> does 2:1 cost power, and why does a larger α save patients?</p>
+</div>
+<div class="hints">
+<div class="hint">
+<p>For a) and b) you do not need numbers: write SE for the new design divided by SE for the old design, and let <span class="math inline">\(\sigma\)</span> and <span class="math inline">\(N\)</span> cancel where they can.</p>
+</div>
+<div class="hint">
+<p>For d): start from <span class="math inline">\(\delta/\text{SE} = -(z_{1-\alpha} + z_{1-\beta})\)</span>, replace SE by the expression with <span class="math inline">\(N\)</span> and <span class="math inline">\(r\)</span> above, square both sides, solve for <span class="math inline">\(N\)</span>.</p>
+</div>
+<div class="hint">
+<p>For e) and f): the ratio of two sample sizes from your formula. Everything that does not change cancels. For e) compare <span class="math inline">\(1/(r(1-r))\)</span> at <span class="math inline">\(r = 2/3\)</span> and <span class="math inline">\(r = 1/2\)</span>; for f) compare <span class="math inline">\((z_{1-\alpha} + z_{1-\beta})^2\)</span> at the two α.</p>
+</div>
+</div>
+<div class="check">
+<ol type="a">
+<li>factor <span class="math inline">\(1/\sqrt 2 = 0.707\)</span>, SE falls by about 29 %. b) factor <span class="math inline">\(\sqrt{9/8} = 1.061\)</span>, SE rises by about 6 %. c) power 0.996 at <span class="math inline">\(N = 600\)</span>; power 0.863 at 2:1 with <span class="math inline">\(N = 300\)</span>. d) <span class="math inline">\(N = \dfrac{(z_{1-\alpha} + z_{1-\beta})^2\,\sigma^2}{\delta^2\, r(1-r)}\)</span>. e) 12.5 % more: 300 → about 338. f) about 18.5 % fewer: 300 → about 245.</li>
+</ol>
+</div>
+<div class="drill" id="drill-n">
+<h4 class="anchored">🧮 Drill: sample size for a two-arm trial</h4>
+<div id="dn-q"></div>
+<div>Total N = <input type="number" id="dn-a"> <button class="reveal-btn" id="dn-check">Check</button> <button class="reveal-btn" id="dn-sol-btn">Show solution</button> <button class="reveal-btn" id="dn-new">New problem</button></div>
+<div class="fb" id="dn-fb"></div><div class="sol" id="dn-sol"></div>
+</div>
+<label class="stuck-label">Where I got stuck (task 3 and mail question 1)</label>
+<textarea class="stuck" data-id="t3"></textarea>
+</section>
+<section id="a4" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="a4">A4 Simulating power</h2>
+<p><strong>Monte Carlo in one sentence.</strong> If you cannot (or do not want to) calculate a probability, <em>generate many fake trials from the model and count how often the event happens</em>. Power is then the share of fake trials in which <span class="math inline">\(H_0\)</span> is rejected.</p>
+<p><strong>The recipe.</strong></p>
+<ol type="1">
+<li>Fix the truth: <span class="math inline">\(n_T\)</span>, <span class="math inline">\(n_C\)</span>, <span class="math inline">\(\sigma\)</span>, <span class="math inline">\(\delta\)</span>.</li>
+<li>Generate <strong>one</strong> fake trial: patient-level data in each arm.</li>
+<li>Analyse it exactly as the real trial would be analysed, and record TRUE/FALSE for “rejected”.</li>
+<li>Repeat <span class="math inline">\(R\)</span> times. Simulated power <span class="math inline">\(\hat p\)</span> = share of TRUE.</li>
+<li>Report the Monte Carlo error: <span class="math inline">\(\text{SE}_{MC} = \sqrt{\hat p(1-\hat p)/R}\)</span>.</li>
+</ol>
+<div class="trap">
+<p><strong>Data scale versus Z scale.</strong> In step 2 you simulate <em>patients</em>, so the means are on the outcome scale (<span class="math inline">\(0\)</span> and <span class="math inline">\(\delta\)</span>), with SD <span class="math inline">\(\sigma\)</span>. The quantity <span class="math inline">\(\delta/\text{SE}\)</span> lives on the Z scale and belongs in the formula, not in <code>rnorm()</code> for patients.</p>
+</div>
+<div class="trap">
+<p><strong><code>rnorm()</code> gives random draws, not probabilities.</strong> A probability comes from <code>pnorm()</code> (formula) or from <code>mean()</code> of TRUE/FALSE (simulation).</p>
+</div>
+<div class="caffe">
+<p>Simulate power instead of calculating it numerically, for points 2-3 above.</p>
+</div>
+<div class="task">
+<p>First on paper: write the recipe as pseudocode for <strong>one</strong> fake trial, with every number filled in. Then code it in your Quarto file, step by step: one trial → a function of <span class="math inline">\((n_C, n_T)\)</span> → many trials → power and <span class="math inline">\(\text{SE}_{MC}\)</span>. Run it for 150/150 and for 200 treatment / 100 control.</p>
+</div>
+<div class="hints">
+<div class="hint">
+<p>Check that the arm sizes you pass to the function are the ones used inside it. Print the two arm means of one fake trial: are they near 0 and near <span class="math inline">\(-0.374\)</span>?</p>
+</div>
+<div class="hint">
+<p>Your supervisor said to treat σ as known. Then the matching analysis is a z-test: <span class="math inline">\(Z = (\bar y_T - \bar y_C)/\text{SE}\)</span> with the known SE, compared with <span class="math inline">\(-1.96\)</span>. A t-test gives almost the same result with these sample sizes; say which one you use.</p>
+</div>
+<div class="hint">
+<p><code>replicate(R, one_trial(...))</code> returns a vector of TRUE/FALSE; <code>mean()</code> of it is the share of TRUE.</p>
+</div>
+</div>
+<div class="check">
+<p>With <span class="math inline">\(R = 10\,000\)</span>, <span class="math inline">\(\text{SE}_{MC} \approx 0.003\)</span>. You should land within about <span class="math inline">\(\pm 0.006\)</span> of 0.900 (1:1) and of 0.863 (2:1). If you are outside, something in the setup differs from the formula.</p>
+</div>
+<label class="stuck-label">Where I got stuck (task 4)</label>
+<textarea class="stuck" data-id="t4"></textarea>
+</section>
+</section>
+<section id="part-b-borrowing-external-controls" class="level1">
+<h1>Part B · Borrowing external controls</h1>
+<section id="b1" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="b1">B1 The frequentist calculation</h2>
+<p><strong>Pooling.</strong> “Borrowing 100 control patients” in the simplest frequentist sense means: treat them as if they had been randomised to the control arm. The control mean becomes the mean of all <span class="math inline">\(n_C + n_E\)</span> control patients, and SE is computed as if the control arm had <span class="math inline">\(n_C + n_E\)</span> patients.</p>
+<p><strong>Drift.</strong> Suppose the external patients have true mean <span class="math inline">\(\mu_C + d\)</span> instead of <span class="math inline">\(\mu_C\)</span>. The number <span class="math inline">\(d\)</span> is called <strong>drift</strong> (or bias, or prior-data conflict). The pooled control mean is then a weighted average of an unbiased and a biased mean, so <span class="math inline">\(\hat\delta\)</span> is biased too. Even when <span class="math inline">\(\delta = 0\)</span>, <span class="math inline">\(Z\)</span> is then centred away from 0, and the type 1 error is no longer α.</p>
+<div class="word">
+<p><strong>Bias</strong>: from French <em>biais</em>, “slant, oblique”. In the game of bowls a ball with a weight on one side runs on a slant: it misses in the same direction every time. That is the difference from random error.</p>
+</div>
+<div class="caffe">
+<p>How would power be affected if we could just borrow 100 control group patients from an external data set (within simple frequentist framework)? What would the risks be?</p>
+</div>
+<div class="task">
+<p>On paper, design 200 treatment + 100 randomised controls + 100 external controls, <span class="math inline">\(\sigma = 1\)</span>, <span class="math inline">\(\delta = -0.374\)</span>:</p>
+<p>a) SE and power if the external controls are exactly like the randomised ones (<span class="math inline">\(d = 0\)</span>).</p>
+<p>b) Write <span class="math inline">\(E[\hat\delta]\)</span> when the external controls have drift <span class="math inline">\(d\)</span>. Which sign of <span class="math inline">\(d\)</span> makes the treatment look better than it is?</p>
+<p>c) The one-sided type 1 error (true <span class="math inline">\(\delta = 0\)</span>) when <span class="math inline">\(d = 0.1\sigma\)</span> and when <span class="math inline">\(d = 0.2\sigma\)</span>.</p>
+<p>d) What happens to the bias as <span class="math inline">\(n_E\)</span> grows very large, compared with the SE?</p>
+</div>
+<div class="hints">
+<div class="hint">
+<ol type="a">
+<li>is task 3 again with a different control-arm size.</li>
+</ol>
+</div>
+<div class="hint">
+<ol start="2" type="a">
+<li>The pooled control mean is <span class="math inline">\(\dfrac{n_C\bar Y_C + n_E\bar Y_E}{n_C + n_E}\)</span>. Take its expectation.</li>
+</ol>
+</div>
+<div class="hint">
+<ol start="3" type="a">
+<li>Under <span class="math inline">\(\delta = 0\)</span>, <span class="math inline">\(Z \sim N(E[\hat\delta]/\text{SE},\ 1)\)</span>. The type 1 error is the area of that bell to the left of <span class="math inline">\(-1.96\)</span>.</li>
+</ol>
+</div>
+</div>
+<div class="check">
+<ol type="a">
+<li>SE = 0.100, power ≈ 0.963 (up from 0.863). b) <span class="math inline">\(E[\hat\delta] = \delta - d\cdot\dfrac{n_E}{n_C + n_E}\)</span>; with benefit = negative δ, a positive <span class="math inline">\(d\)</span> (external controls doing worse) flatters the treatment. c) about 0.072 at <span class="math inline">\(d = 0.1\sigma\)</span> and 0.169 at <span class="math inline">\(d = 0.2\sigma\)</span>, instead of 0.025. Check both in the explorer in A2.</li>
+</ol>
+</div>
+<label class="stuck-label">Where I got stuck (task 5, calculation)</label>
+<textarea class="stuck" data-id="t5"></textarea>
+</section>
+<section id="b2" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="b2">B2 What can go wrong with external controls</h2>
+<p>This section is <strong>not maths</strong>. The question is what happens if you treat old control data as if those patients had been randomised controls in your new trial. Randomisation guarantees that the two arms differ <em>only by chance and by treatment</em>. Every way in which external patients could differ systematically breaks that guarantee.</p>
+<div class="caffe">
+<p>Fundera på vad man kan få för problem om man lånar kontrollgruppsdata från externa källor (t.ex. en gammal randomiserad studie, eller från ett register). Fundera brett på tänkbara svårigheter och bias. Denna punkt handlar inte om matematik! Använd inte “Bayesian Dynamic”, tänk helt enkelt på vad som skulle hända om du betraktar gamla kontrolldata som om de hade varit randomiserade kontroller i den nya studien.</p>
+</div>
+<div class="task">
+<p>On paper, brainstorm <strong>at least 12 problems</strong>, for two sources separately: (1) the control arm of an old RCT, (2) a patient registry. For each problem write: what differs, which direction the bias would probably go (does the treatment look better or worse?), and whether you could detect it in the data. Then group your list into a few themes of your own.</p>
+</div>
+<div class="hints">
+<div class="hint">
+<p>Walk through a patient’s path: <em>who</em> gets included, <em>when</em> they were treated, <em>what else</em> they received, <em>how and by whom</em> the outcome was measured, <em>how long</em> they were followed, and <em>what is missing</em>.</p>
+</div>
+<div class="hint">
+<p>Think about the people around the patient: do patients and doctors know they are in a trial with a placebo? Did the old trial have the same investigators and hospitals? Who decides whether a registry patient’s data get recorded at all?</p>
+</div>
+<div class="hint">
+<p>Think about the analysis and the decision-maker: can you choose <em>which</em> external dataset to borrow after seeing several? Could the definition of the endpoint or of “control treatment” have changed? Would a regulator accept it?</p>
+</div>
+</div>
+<div class="check">
+<p>After your list is done, compare it with Pocock’s (1976) six conditions for when historical controls are acceptable. In short, the historical group must (1) have received the same precisely defined treatment as the new controls, (2) come from a recent study with the same eligibility requirements, (3) be evaluated with the same methods, (4) have comparable patient characteristics, (5) come from the same organisation with largely the same investigators, and (6) there must be no other indication that results would differ. Which of your problems break which condition? What did you find that Pocock does not mention (for example, registry problems)?</p>
+</div>
+<p><strong>Further reading:</strong> ICH E10, section 2.5 (external control); Viele K et al.&nbsp;(2014), Use of historical control data for assessing treatment effects in clinical trials, <em>Pharmaceutical Statistics</em> 13(1):41–54; FDA draft guidance (2023), <em>Considerations for the design and conduct of externally controlled trials for drug and biological products</em>.</p>
+<div class="watch">
+<p><a href="https://www.youtube.com/watch?v=P9zKk4mKXns">The Use of Historical Controls in Clinical Trials, With Dr Althouse</a>: a conversation about historical controls. Watch it <em>after</em> your own list. (Title checked; I have not reviewed the full content.)</p>
+</div>
+<label class="stuck-label">Where I got stuck (mail question 2)</label>
+<textarea class="stuck" data-id="m2"></textarea>
+</section>
+</section>
+<section id="part-c-fairness-for-patients-with-rare-diseases" class="level1">
+<h1>Part C · Fairness for patients with rare diseases</h1>
+<section id="c1" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="c1">C1 What is fair evidence when there are few patients?</h2>
+<p><strong>The tension in numbers.</strong> For a fixed effect size, the sample size needed for 90 % power at one-sided α = 2.5 % is fixed (you derived it in A3). If the world has 10 000 patients, a trial of a few hundred may be impossible to recruit; with millions of patients it is routine. Something has to give: the effect size you are willing to detect, α, power, the endpoint, the use of external data, or the size of the safety database.</p>
+<p><strong>Concepts to use.</strong></p>
+<ul>
+<li><strong>Two kinds of error, two kinds of harm.</strong> A type 1 error approves a drug that does not work (harm, cost, false hope). A type 2 error rejects a drug that works (patients go without). Fixing α at 2.5 % for every population size is a choice about how to weigh these harms, not a law of nature.</li>
+<li><strong>Orphan diseases in the EU</strong>: a prevalence of at most 5 in 10 000 (Regulation (EC) No 141/2000). The EMA guideline on small populations (2006) says the same standards apply, but that recruitment limits will be taken into account.</li>
+<li><strong>Ethical frameworks</strong> to try your arguments against: <em>utilitarianism</em> (maximise total health), <em>Rawls’</em> veil of ignorance and the difference principle (which rule would you choose if you did not know whether you would have a rare or a common disease?), <em>prioritarianism</em> (benefits to the worse off count more), the <em>rule of rescue</em>, and the Swedish ethical platform for priority setting (human dignity, need and solidarity, cost-effectiveness; Govt bill 1996/97:60).</li>
+<li><strong>Safety</strong>: a small trial cannot detect rare side effects. Who carries the risk of what is not yet known, and what can be learnt after approval (registries, conditional approval)?</li>
+</ul>
+<div class="word">
+<p><strong>Orphan</strong>: Greek <em>orphanos</em>, “bereft”. Orphan drugs are “bereft” of a commercial sponsor because the market is small, which is why the EU and the US give them special incentives.</p>
+</div>
+<p><strong>Link to earlier reading.</strong> Lesson 10 (ethics of borrowing): Freedman (1987) on equipoise, the EMA reflection paper on extrapolation to children (2018), and Emanuel et al.&nbsp;(2000) on what makes clinical research ethical. A decision-theory view on choosing α: Isakov L, Lo AW, Montazerhodjat V (2019), Is the FDA too conservative or too aggressive? A Bayesian decision analysis of clinical trial design, <em>Journal of Econometrics</em> 211(1):117–136.</p>
+<div class="caffe">
+<p>Grunna på vad som är rättvist för patienter med sällsynta sjukdomar. Vi kommer ha mycket mindre data om det finns 10.000 patienter i världen än om det är många miljoner. Hur stora krav ska vi då ha på att “bevisa” positiv effekt, på att säkerställa att läkemedlet är “säkert”? Använd det du kan från statsvetenskap, filosofi etc.</p>
+</div>
+<div class="task">
+<p>On paper, about one page:</p>
+<p>a) Your position in two sentences: should the evidence bar be the same for 10 000 patients as for millions?</p>
+<p>b) Two arguments for your position, each from a named framework above or from political science.</p>
+<p>c) The strongest counterargument, and your reply to it.</p>
+<p>d) Concretely: which design levers (α, power, effect size, endpoint, external data, safety follow-up) would you allow to change for a rare disease, and which not?</p>
+<p>e) Who should decide this, and how should the decision be made legitimate (for example: patients, regulators, payers, the public)?</p>
+</div>
+<div class="hints">
+<div class="hint">
+<p>Make the harms concrete: for 10 000 patients, what does a type 2 error cost in patient-years without treatment, compared with a type 1 error?</p>
+</div>
+<div class="hint">
+<p>Separate <em>efficacy</em> from <em>safety</em>: the arguments for relaxing one need not hold for the other.</p>
+</div>
+<div class="hint">
+<p>“Same standard for all” can itself be argued as fair (equal treatment) or unfair (equal rules, unequal outcomes). Which notion of equality are you using?</p>
+</div>
+</div>
+<div class="check">
+<p>There is no single right answer. Check your text against this list: a clear position; at least two frameworks named and used (not only mentioned); a real counterargument; a separate view on safety; at least one concrete design lever; a view on who decides. If one is missing, add it.</p>
+</div>
+<label class="stuck-label">Where I got stuck (mail question 3)</label>
+<textarea class="stuck" data-id="m3"></textarea>
+</section>
+</section>
+<section id="part-d-bayesian-dynamic-borrowing" class="level1">
+<h1>Part D · Bayesian dynamic borrowing</h1>
+<section id="d1" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="d1">D1 Reading Best et al.&nbsp;(2021) and Burman et al.&nbsp;(2024)</h2>
+<p><strong>What to read and what to look for.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Paper</th>
+<th>Pages</th>
+<th>Look for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Best 2021, §1 Introduction</td>
+<td>p.&nbsp;551</td>
+<td>Why a subgroup in a confirmatory trial is a problem; what is “borrowed”</td>
+</tr>
+<tr class="even">
+<td>Best 2021, §2 Bayesian dynamic borrowing</td>
+<td>pp.&nbsp;552–553</td>
+<td>The two models <span class="math inline">\(M_{source}\)</span> and <span class="math inline">\(M_{weak}\)</span>; equation (1); how the weight changes with conflict</td>
+</tr>
+<tr class="odd">
+<td>Best 2021, §3.2–3.5</td>
+<td>pp.&nbsp;554–556</td>
+<td>The informative and the weak component, the mixture written out with numbers, the posterior formulas</td>
+</tr>
+<tr class="even">
+<td>Best 2021, §3.6 and Results, Table 1</td>
+<td>pp.&nbsp;556–558</td>
+<td>The tipping point</td>
+</tr>
+<tr class="odd">
+<td>Burman 2024, §2.1</td>
+<td>p.&nbsp;614</td>
+<td>Updating one normal prior: prior information + data information; <span class="math inline">\(\kappa\)</span>; the bias term</td>
+</tr>
+<tr class="even">
+<td>Burman 2024, §2.2</td>
+<td>pp.&nbsp;614–615</td>
+<td>The mixture prior, equation (1), equation (2), the updated weights</td>
+</tr>
+<tr class="odd">
+<td>Burman 2024, §2.3–2.4</td>
+<td>pp.&nbsp;616–617</td>
+<td>The upper bound on the weight (3); volatile weights; type 1 error</td>
+</tr>
+</tbody>
+</table>
+<div class="trap">
+<p><strong>Same method, different parameter.</strong> Read carefully <em>which</em> parameter gets the mixture prior in each paper. The two papers use the same machinery for different things, and your supervisor’s questions are phrased for one of the two settings.</p>
+</div>
+<div class="caffe">
+<p>[6-9 much harder] Read Best et al.&nbsp;(2021) and Section 2 of Burman et al.&nbsp;(2024).</p>
+<ol type="a">
+<li>What is the trial control mean?</li>
+<li>What is the external-data control mean?</li>
+<li>What parameter is being borrowed?</li>
+<li>What happens when the external data conflict with the trial control data?</li>
+<li>What happens when the external sample size is very large?</li>
+<li>What happens if the external data are biased?</li>
+</ol>
+</div>
+<div class="task">
+<p>On paper, answer a–f in one or two sentences each, with the page where you found it. For e) and f), also say what this means for type 1 error.</p>
+</div>
+<div class="hints">
+<div class="hint">
+<p>a–c: in Burman §2.1 the RCT control estimate, the historical estimate and the prior for the control mean have their own symbols. Write the symbol next to your answer.</p>
+</div>
+<div class="hint">
+<p>d: look for the words “data conflict” in Burman §2 (p.&nbsp;613) and “prior-data conflict” in Best §2 (p.&nbsp;553).</p>
+</div>
+<div class="hint">
+<p>e: Burman p.&nbsp;616, the paragraph after the mixture with weight 0.5, and equation (3). f: think of part B and of the bias term at the end of Burman §2.1 (p.&nbsp;614).</p>
+</div>
+</div>
+<div class="check">
+<p>Self-check: each answer names a symbol from the paper and a page; d) mentions the posterior weight; e) mentions that the weight on the informative part is bounded; f) mentions bias and type 1 error.</p>
+</div>
+<div class="watch">
+<p><a href="https://www.youtube.com/watch?v=XVoY6neYcUs">NHLBI ICTR Webinar #5: Historical Borrowing in Clinical Trials</a> and <a href="https://www.youtube.com/watch?v=wY2dIKvyhzw">Bayesian Borrowing in Phase 3 Trials</a>: two talks on borrowing. (Titles checked; I have not reviewed the full content.)</p>
+</div>
+<label class="stuck-label">Where I got stuck (task 6)</label>
+<textarea class="stuck" data-id="t6"></textarea>
+</section>
+<section id="d2" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="d2">D2 Bayesian building blocks: one normal prior, then a mixture</h2>
+<p><strong>Prior × likelihood ∝ posterior.</strong> A prior is a distribution for the unknown parameter before the new data; the likelihood says how probable the observed data are for each value of the parameter; the posterior combines them.</p>
+<p><strong>One normal prior, normal data</strong> (the conjugate case). Prior <span class="math inline">\(\theta \sim N(m, \tau^2)\)</span>, observed estimate <span class="math inline">\(\hat\theta \mid \theta \sim N(\theta, s^2)\)</span>, where <span class="math inline">\(s\)</span> is the standard error of the estimate. Then the posterior is normal and:</p>
+<ul>
+<li><strong>Information adds up.</strong> Information = 1/variance. <span class="math inline">\(\dfrac{1}{\tau^2_{post}} = \dfrac{1}{\tau^2} + \dfrac{1}{s^2}\)</span>.</li>
+<li><strong>The posterior mean is a weighted average.</strong> <span class="math inline">\(m_{post} = \kappa\,\hat\theta + (1-\kappa)\,m\)</span>, with <span class="math inline">\(\kappa = \dfrac{1/s^2}{1/\tau^2 + 1/s^2}\)</span>, the data’s share of the total information.</li>
+</ul>
+<p><strong>A mixture prior.</strong> Instead of one normal prior, use a weighted sum of two: an <strong>informative</strong> component (built from external data) and a <strong>vague</strong> component (centred somewhere sensible, very wide). The prior weight <span class="math inline">\(w\)</span> says how much you trust that the external data apply. After seeing the data, each component is updated as above, <em>and the weights are updated too</em>: a component whose prediction of the data was good gains weight, and one whose prediction was poor loses weight. “How well did this component predict the data?” is measured by the <strong>prior predictive density</strong> of the observed estimate under that component. That is what makes the borrowing <em>dynamic</em>.</p>
+<div class="word">
+<p><strong>Prior</strong> and <strong>posterior</strong>: Latin <em>prior</em>, “former, earlier”, and <em>posterior</em>, “later, coming after”. <strong>Robust</strong>: Latin <em>robustus</em>, “strong as oak” (<em>robur</em>, oak): a robust prior does not break when the data disagree with it.</p>
+</div>
+<div class="drill" id="drill-nn">
+<h4 class="anchored">🧮 Drill: update a normal prior</h4>
+<div id="nn-q"></div>
+<div>Posterior mean = <input type="number" id="nn-m" step="any"> Posterior SD = <input type="number" id="nn-s" step="any">
+<button class="reveal-btn" id="nn-check">Check</button> <button class="reveal-btn" id="nn-sol-btn">Show solution</button> <button class="reveal-btn" id="nn-new">New problem</button></div>
+<div class="fb" id="nn-fb"></div><div class="sol" id="nn-sol"></div>
+</div>
+<div class="task">
+<p>On paper: sketch the prior, the likelihood and the posterior for one drill problem on the same axis. Then predict, without calculating: if the external data are 3 SE away from the RCT estimate, does the informative component gain or lose weight? What if they are 0.5 SE away?</p>
+</div>
+<div class="check">
+<p>The posterior always lies between prior mean and data, closer to whichever has more information, and is narrower than both. Close agreement → the informative component gains weight; strong conflict → it loses weight (but see Burman Figure 2, p.&nbsp;616: with moderate conflict the weight is very volatile).</p>
+</div>
+<label class="stuck-label">Where I got stuck (Bayesian basics)</label>
+<textarea class="stuck" data-id="d2"></textarea>
+</section>
+<section id="d3" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="d3">D3 Best’s model in your own notation</h2>
+<div class="caffe">
+<p>Write Best’s model with your own notation.</p>
+</div>
+<div class="task">
+<p>On paper: write the model as a list of statements, each with its symbols defined. Decide first: in <em>your</em> homework setting (part A–B, borrowing <strong>control</strong> data), which parameter gets the mixture prior? Then write the version for Best’s original setting (subgroups) next to it, so you can see what changes.</p>
+</div>
+<div class="hints">
+<div class="hint">
+<p>Use the notation from part A where you can (<span class="math inline">\(\mu_C\)</span>, <span class="math inline">\(\mu_T\)</span>, <span class="math inline">\(\delta\)</span>, <span class="math inline">\(\sigma\)</span>, <span class="math inline">\(n_C\)</span>, <span class="math inline">\(n_T\)</span>), and add symbols only for what is new: the external data, the two prior components, the weight.</p>
+</div>
+<div class="hint">
+<p>A complete model has: likelihood for each piece of trial data; prior for each unknown parameter (the mixture for one of them, something non-informative for the other); the components’ means and variances, and where each comes from; the prior weight; the quantity you report and the decision rule.</p>
+</div>
+<div class="hint">
+<p>For the decision rule, Best p.&nbsp;553: “a posterior probability of at least 97.5 % that there is a treatment benefit”.</p>
+</div>
+</div>
+<div class="check">
+<p>Self-check: every symbol is defined once; you state which variances are <em>per patient</em> and which are <em>standard errors of means</em>; the vague component is wide but proper (Best p.&nbsp;555 and Burman p.&nbsp;616: unit-information, i.e.&nbsp;the information of one patient); the decision rule is written as a probability statement about <span class="math inline">\(\delta\)</span>.</p>
+</div>
+<label class="stuck-label">Where I got stuck (task 7)</label>
+<textarea class="stuck" data-id="t7"></textarea>
+</section>
+<section id="d4" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="d4">D4 The posterior with Burman’s formula (1)</h2>
+<div class="trap">
+<p><strong>Burman’s σ is not the patient SD.</strong> In Burman §2.1–2.2, <span class="math inline">\(\sigma\)</span> is the <em>standard error of the RCT control mean</em> (p.&nbsp;614: “the observed Control group estimate … is Normal(θ, σ)”). In part A, <span class="math inline">\(\sigma\)</span> was the SD per patient. Translate before you combine formulas, or the posterior will be wrong by a factor <span class="math inline">\(\sqrt n\)</span>.</p>
+</div>
+<div class="caffe">
+<p>Using formula (1) in Burman et al., write an expression for the posterior distribution.</p>
+</div>
+<div class="task">
+<p>On paper, in your notation from D3:</p>
+<p>a) The posterior for the control mean: a mixture of two normals. Write each component’s mean and variance, and the posterior weights.</p>
+<p>b) The posterior for <span class="math inline">\(\delta\)</span>, using the treatment-arm data with a non-informative prior.</p>
+<p>c) The posterior probability that <span class="math inline">\(\delta &lt; 0\)</span> (benefit), written with <span class="math inline">\(\Phi\)</span>.</p>
+</div>
+<div class="hints">
+<div class="hint">
+<p>Each component is updated exactly as in D2 (one normal prior). Only the weights are new.</p>
+</div>
+<div class="hint">
+<p>The new weight of component <span class="math inline">\(i\)</span> is proportional to its prior weight times the normal density of the observed control estimate, with mean = the component’s prior mean and variance = the component’s prior variance <strong>plus</strong> the sampling variance of the estimate (Burman eq. 2).</p>
+</div>
+<div class="hint">
+<p>For c): the probability under a mixture is the weighted sum of the probabilities under each component.</p>
+</div>
+</div>
+<div class="check">
+<p>Test your expression on Burman’s Figure 1 (p.&nbsp;615): both RCT arms 200 patients, variance of the efficacy estimate 1 (so the SE² of each arm mean is 0.5), RCT control estimate 1.5 above the historical average, historical data with 5 times the information of the RCT controls, vague component with the variance of one patient, prior weights 0.5. Your weight for the vague component should come out as <strong>0.33</strong>, as in the figure caption.</p>
+</div>
+<div class="drill" id="drill-w">
+<h4 class="anchored">🧮 Drill: posterior weight of the informative component</h4>
+<div id="w-q"></div>
+<div>Posterior weight w* = <input type="number" id="w-a" step="any">
+<button class="reveal-btn" id="w-check">Check</button> <button class="reveal-btn" id="w-sol-btn">Show solution</button> <button class="reveal-btn" id="w-new">New problem</button></div>
+<div class="fb" id="w-fb"></div><div class="sol" id="w-sol"></div>
+</div>
+<label class="stuck-label">Where I got stuck (task 8)</label>
+<textarea class="stuck" data-id="t8"></textarea>
+</section>
+<section id="d5" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="d5">D5 Simulating the power of Best’s procedure</h2>
+<p><strong>Same recipe as A4, new analysis.</strong> Step 3 is now: compute the posterior from your D4 formulas and record TRUE if <span class="math inline">\(P(\delta &lt; 0 \mid \text{data}) &gt; 0.975\)</span>. Everything else (generate a fake trial, repeat, take the share, report <span class="math inline">\(\text{SE}_{MC}\)</span>) is the same. Because the posterior has a closed form, no MCMC is needed: one fake trial takes microseconds.</p>
+<p><strong>Decisions you must make and write down</strong> (they change the answer): the size <span class="math inline">\(n_E\)</span> of the external dataset, the prior weight <span class="math inline">\(w\)</span>, the vague component’s variance, and the decision threshold.</p>
+<div class="caffe">
+<p>Start coding to simulate the power of Best’s procedure if we have a RCT (point 3), are borrowing control data from a large external dataset, and assume that there is zero true difference between RCT and external control means.</p>
+</div>
+<div class="task">
+<p>First on paper: pseudocode for one fake trial, listing which quantities are simulated (random) and which are fixed. Then code it in your Quarto file: one trial → function → many trials. Report power under <span class="math inline">\(\delta = -0.374\)</span> and the type 1 error under <span class="math inline">\(\delta = 0\)</span>, and compare with no borrowing (<span class="math inline">\(w = 0\)</span>).</p>
+</div>
+<div class="hints">
+<div class="hint">
+<p>Simulated per fake trial: the external control mean (from a normal with SE <span class="math inline">\(\sigma/\sqrt{n_E}\)</span>, unless you treat it as fixed), the RCT control mean and the RCT treatment mean. You can simulate the <em>means</em> directly instead of all patients, because the analysis only uses the means.</p>
+</div>
+<div class="hint">
+<p>Write one function that takes the three observed means and returns <span class="math inline">\(P(\delta &lt; 0 \mid \text{data})\)</span>. Test it on Burman’s Figure 1 numbers before you put it inside a loop.</p>
+</div>
+<div class="hint">
+<p>Sanity checks: with <span class="math inline">\(w = 0\)</span> you must get back about 0.863 (the result from task 3). With <span class="math inline">\(\delta = 0\)</span> and no drift, the type 1 error should be at or below 0.025.</p>
+</div>
+</div>
+<div class="check">
+<p>Setting: 200 treatment, 100 RCT controls, <span class="math inline">\(n_E = 1000\)</span>, <span class="math inline">\(\sigma = 1\)</span>, no drift, <span class="math inline">\(w = 0.5\)</span>, informative component <span class="math inline">\(N(\bar y_E,\ 1/n_E)\)</span>, vague component <span class="math inline">\(N(\bar y_E,\ 1)\)</span> (one patient’s information), threshold 0.975. Power ≈ <strong>0.96</strong> (vs 0.863 without borrowing); type 1 error ≈ <strong>0.017</strong>. With <span class="math inline">\(w = 0\)</span>: ≈ 0.863. Next step for the thesis: add drift and watch the type 1 error.</p>
+</div>
+<label class="stuck-label">Where I got stuck (task 9)</label>
+<textarea class="stuck" data-id="t9"></textarea>
+</section>
+<section id="s9" class="level2 topic">
+<h2 class="topic anchored" data-anchor-id="s9">Closing: a message to your supervisor</h2>
+<div class="task">
+<p>Write a short e-mail (in your own words) with: what you have done (tasks and mail questions), one result you found interesting, the two places where you got most stuck and how you got past them (or not), and one question you want to discuss. The button below copies all your “Where I got stuck” notes, so you can start from them.</p>
+</div>
+<button class="reveal-btn" id="copy-stuck">📋 Copy all my "Where I got stuck" notes</button>
+<button class="reveal-btn" id="dl-stuck">⬇️ Download them as a text file</button>
+<span id="copy-fb" style="margin-left:.5rem;color:#1e8449"></span>
+<script>
+(function(){
+  /* ---------- status per section ---------- */
+  var KEY='caffehw_status', st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var secs=[].slice.call(document.querySelectorAll('section.topic'));
+  function refresh(){
+    var done=0;
+    secs.forEach(function(s){
+      var h=s.querySelector('h2'); var v=st[s.id]||'';
+      h.classList.toggle('st-doing',v==='doing'); h.classList.toggle('st-done',v==='done');
+      s.querySelectorAll('.topic-bar button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+      if(v==='done')done++;
+    });
+    document.getElementById('hw-count').textContent=done;
+    document.getElementById('hw-total').textContent=secs.length;
+    document.querySelector('#hw-progress div').style.width=(100*done/secs.length)+'%';
+  }
+  secs.forEach(function(s){
+    var h=s.querySelector('h2'); if(!h)return;
+    var bar=document.createElement('div'); bar.className='topic-bar';
+    [['','Not started'],['doing','In progress'],['done','Done ✓']].forEach(function(o){
+      var b=document.createElement('button'); b.type='button'; b.textContent=o[1]; b.dataset.v=o[0];
+      b.className='s-'+(o[0]||'none');
+      b.onclick=function(){st[s.id]=o[0];localStorage.setItem(KEY,JSON.stringify(st));refresh()};
+      bar.appendChild(b);
+    });
+    h.parentNode.insertBefore(bar,h.nextSibling);
+  });
+  refresh();
+
+  /* ---------- hint ladders and checks ---------- */
+  document.querySelectorAll('.hints').forEach(function(box){
+    var hints=[].slice.call(box.querySelectorAll(':scope > .hint'));
+    hints.forEach(function(h){h.style.display='none'});
+    var i=0, btn=document.createElement('button'); btn.className='reveal-btn';
+    function label(){btn.textContent=i<hints.length?'💡 Show hint '+(i+1)+' of '+hints.length:'No more hints'}
+    label();
+    btn.onclick=function(){if(i<hints.length){hints[i].style.display='block';i++;label()}};
+    box.insertBefore(btn,box.firstChild);
+  });
+  document.querySelectorAll('.check').forEach(function(c){
+    c.style.display='none';
+    var b=document.createElement('button'); b.className='reveal-btn check-btn'; b.textContent='✅ Show check';
+    b.onclick=function(){var open=c.style.display!=='none';c.style.display=open?'none':'block';b.textContent=open?'✅ Show check':'Hide check'};
+    c.parentNode.insertBefore(b,c);
+  });
+
+  /* ---------- stuck notes ---------- */
+  var SK='caffehw_stuck', notes={};
+  try{notes=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
+  var areas=[].slice.call(document.querySelectorAll('textarea.stuck'));
+  areas.forEach(function(a){a.value=notes[a.dataset.id]||'';a.addEventListener('input',function(){notes[a.dataset.id]=a.value;localStorage.setItem(SK,JSON.stringify(notes))})});
+  function allNotes(){return areas.filter(function(a){return a.value.trim()}).map(function(a){return a.previousElementSibling.textContent+':\n'+a.value.trim()}).join('\n\n')}
+  document.getElementById('copy-stuck').onclick=function(){
+    var t=allNotes()||'(no notes yet)';
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){document.getElementById('copy-fb').textContent='Copied.'},function(){prompt('Copy the text:',t)});
+  };
+  document.getElementById('dl-stuck').onclick=function(){
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([allNotes()],{type:'text/plain'}));a.download='where-I-got-stuck.txt';a.click();
+  };
+
+  /* ---------- maths helpers ---------- */
+  function erf(x){var t=1/(1+0.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y}
+  function Phi(x){return 0.5*(1+erf(x/Math.SQRT2))}
+  function qnorm(p){var a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416],q,r;
+    if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+    if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+    q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+  function dnorm(x,m,s){return Math.exp(-0.5*((x-m)/s)*((x-m)/s))/(s*Math.sqrt(2*Math.PI))}
+  function f(x,k){return (+x).toFixed(k)}
+  function pick(a){return a[Math.floor(Math.random()*a.length)]}
+  function close(a,b,tol){return Math.abs(a-b)<=tol}
+
+  /* ---------- power explorer ---------- */
+  function drawPower(){
+    var nt=+document.getElementById('pw-nt').value,nc=+document.getElementById('pw-nc').value,
+        d=+document.getElementById('pw-d').value,a=+document.getElementById('pw-a').value,
+        ne=+document.getElementById('pw-ne').value,dr=+document.getElementById('pw-dr').value;
+    if(!(nt>0&&nc>0&&a>0&&a<0.5))return;
+    var ncTot=nc+ne, se=Math.sqrt(1/nt+1/ncTot), bias=-dr*ne/ncTot, zc=-qnorm(1-a);
+    var m0=bias/se, m1=(d+bias)/se, pow=Phi(zc-m1), t1=Phi(zc-m0);
+    var cv=document.getElementById('pw-canvas'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+    g.clearRect(0,0,W,H);
+    var lo=Math.min(-8,m1-4,m0-4),hi=Math.max(4,m0+4),X=function(z){return 20+(W-40)*(z-lo)/(hi-lo)},Y=function(y){return H-25-(H-45)*y/0.42};
+    g.strokeStyle='#999';g.beginPath();g.moveTo(20,H-25);g.lineTo(W-20,H-25);g.stroke();
+    g.fillStyle='#555';g.font='12px sans-serif';
+    for(var k=Math.ceil(lo);k<=hi;k+=2){g.fillText(k,X(k)-4,H-8)}
+    g.fillStyle='rgba(41,128,185,.25)';g.beginPath();g.moveTo(X(lo),Y(0));
+    for(var z=lo;z<=zc;z+=0.02)g.lineTo(X(z),Y(dnorm(z,m1,1)));g.lineTo(X(zc),Y(0));g.fill();
+    [[m0,'#7f8c8d'],[m1,'#2471a3']].forEach(function(o){g.strokeStyle=o[1];g.lineWidth=2;g.beginPath();
+      for(var z=lo;z<=hi;z+=0.02){var y=Y(dnorm(z,o[0],1));z===lo?g.moveTo(X(z),y):g.lineTo(X(z),y)}g.stroke()});
+    g.setLineDash([5,4]);g.strokeStyle='#c0392b';g.beginPath();g.moveTo(X(zc),Y(0));g.lineTo(X(zc),15);g.stroke();g.setLineDash([]);
+    document.getElementById('pw-out').innerHTML='SE = '+f(se,4)+'σ &nbsp; δ/SE = '+f(d/se,3)+' &nbsp; critical value = '+f(zc,3)+
+      ' &nbsp; <b>power = '+f(pow,3)+'</b>'+(ne>0?' &nbsp; bias in δ̂ = '+f(bias,3)+'σ &nbsp; <b>type 1 error = '+f(t1,3)+'</b> (nominal '+a+')':'');
+  }
+  ['pw-nt','pw-nc','pw-d','pw-a','pw-ne','pw-dr'].forEach(function(id){document.getElementById(id).addEventListener('input',drawPower)});
+  drawPower();
+
+  /* ---------- drill: sample size ---------- */
+  var dn={};
+  function newN(){
+    dn.e=pick([0.2,0.25,0.3,0.35,0.4,0.5]);dn.a=pick([0.025,0.05]);dn.p=pick([0.8,0.9]);dn.r=pick([0.5,2/3]);
+    var z=qnorm(1-dn.a)+qnorm(dn.p);dn.N=z*z/(dn.e*dn.e*dn.r*(1-dn.r));
+    document.getElementById('dn-q').innerHTML='Effect |δ|/σ = '+dn.e+', one-sided α = '+dn.a+', power = '+dn.p+', allocation '+(dn.r===0.5?'1:1':'2:1 (2/3 active)')+'. Give the exact total N from the formula (not rounded up), ±1.';
+    document.getElementById('dn-a').value='';document.getElementById('dn-fb').textContent='';document.getElementById('dn-sol').style.display='none';
+  }
+  document.getElementById('dn-check').onclick=function(){var v=+document.getElementById('dn-a').value;document.getElementById('dn-fb').textContent=close(v,dn.N,1)?'✅ Correct ('+f(dn.N,1)+'; in practice round up to whole patients per arm).':'❌ Not yet. Check z-values, the square and r(1−r).'};
+  document.getElementById('dn-sol-btn').onclick=function(){var za=qnorm(1-dn.a),zb=qnorm(dn.p);var s=document.getElementById('dn-sol');s.style.display='block';
+    s.innerHTML='z<sub>1−α</sub> = '+f(za,3)+', z<sub>1−β</sub> = '+f(zb,3)+', r(1−r) = '+f(dn.r*(1-dn.r),4)+'.<br>N = ('+f(za,3)+' + '+f(zb,3)+')² / ('+dn.e+'² · '+f(dn.r*(1-dn.r),4)+') = '+f(dn.N,1)};
+  document.getElementById('dn-new').onclick=newN;newN();
+
+  /* ---------- drill: normal-normal update ---------- */
+  var nn={};
+  function newNN(){
+    nn.m=pick([0,0.5,1,1.5,2]);nn.t=pick([0.1,0.2,0.3,0.5]);nn.y=+(nn.m+pick([-1,-0.6,-0.3,0.3,0.6,1])).toFixed(1);nn.s=pick([0.1,0.2,0.3,0.4]);
+    var I=1/(nn.t*nn.t)+1/(nn.s*nn.s);nn.k=(1/(nn.s*nn.s))/I;nn.pm=nn.k*nn.y+(1-nn.k)*nn.m;nn.ps=Math.sqrt(1/I);
+    document.getElementById('nn-q').innerHTML='Prior for θ: Normal(mean '+nn.m+', SD '+nn.t+'). Observed estimate θ̂ = '+nn.y+' with standard error '+nn.s+'. Give the posterior mean and SD (±0.005).';
+    ['nn-m','nn-s'].forEach(function(i){document.getElementById(i).value=''});document.getElementById('nn-fb').textContent='';document.getElementById('nn-sol').style.display='none';
+  }
+  document.getElementById('nn-check').onclick=function(){var a=+document.getElementById('nn-m').value,b=+document.getElementById('nn-s').value;
+    var ok1=close(a,nn.pm,0.005),ok2=close(b,nn.ps,0.005);document.getElementById('nn-fb').textContent=(ok1?'✅ mean ':'❌ mean ')+(ok2?'✅ SD':'❌ SD')+(ok1&&ok2?'':' (information = 1/variance; the SD is the square root of 1/total information)')};
+  document.getElementById('nn-sol-btn').onclick=function(){var s=document.getElementById('nn-sol');s.style.display='block';
+    s.innerHTML='Prior information 1/'+nn.t+'² = '+f(1/(nn.t*nn.t),2)+'; data information 1/'+nn.s+'² = '+f(1/(nn.s*nn.s),2)+'; total '+f(1/(nn.ps*nn.ps),2)+'.<br>κ = '+f(nn.k,3)+'; mean = '+f(nn.k,3)+'·'+nn.y+' + '+f(1-nn.k,3)+'·'+nn.m+' = '+f(nn.pm,3)+'; SD = '+f(nn.ps,3)};
+  document.getElementById('nn-new').onclick=newNN;newNN();
+
+  /* ---------- drill: posterior weight ---------- */
+  var w={};
+  function newW(){
+    w.w=pick([0.3,0.5,0.7]);w.m=0;w.s=pick([0.1,0.15,0.2]);w.t1=pick([0.05,0.1]);w.t2=1;w.k=pick([0.5,1,2,3,4]);w.y=+(w.k*w.s).toFixed(3);
+    var s1=Math.sqrt(w.s*w.s+w.t1*w.t1),s2=Math.sqrt(w.s*w.s+w.t2*w.t2),a=w.w*dnorm(w.y,0,s1),b=(1-w.w)*dnorm(w.y,0,s2);
+    w.s1=s1;w.s2=s2;w.da=a;w.db=b;w.ans=a/(a+b);
+    document.getElementById('w-q').innerHTML='Prior for the control mean θ: '+w.w+' × Normal(0, SD '+w.t1+') + '+f(1-w.w,1)+' × Normal(0, SD 1). RCT control estimate θ̂ = '+w.y+' with standard error '+w.s+' (that is '+w.k+' SE from the historical mean). Give the posterior weight of the informative component (±0.01).';
+    document.getElementById('w-a').value='';document.getElementById('w-fb').textContent='';document.getElementById('w-sol').style.display='none';
+  }
+  document.getElementById('w-check').onclick=function(){var v=+document.getElementById('w-a').value;document.getElementById('w-fb').textContent=close(v,w.ans,0.01)?'✅ Correct ('+f(w.ans,3)+').':'❌ Not yet. Each component predicts θ̂ with variance = its prior variance + SE².'};
+  document.getElementById('w-sol-btn').onclick=function(){var s=document.getElementById('w-sol');s.style.display='block';
+    s.innerHTML='Predictive SDs: √('+w.s+'² + '+w.t1+'²) = '+f(w.s1,4)+' and √('+w.s+'² + 1²) = '+f(w.s2,4)+'.<br>Weighted densities at θ̂: '+w.w+'·φ = '+f(w.da,4)+' and '+f(1-w.w,1)+'·φ = '+f(w.db,4)+'.<br>w* = '+f(w.da,4)+' / ('+f(w.da,4)+' + '+f(w.db,4)+') = '+f(w.ans,3)};
+  document.getElementById('w-new').onclick=newW;newW();
+})();
+</script>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Built with <a href="https://quarto.org">Quarto</a> · Gothenburg University</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
